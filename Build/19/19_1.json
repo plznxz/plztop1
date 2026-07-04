@@ -1,0 +1,15 @@
+{
+  "companyName": "Kiloo Games",
+  "productName": "Subway Surfers: Hong Kong",
+  "productVersion": "1.105.0",
+  "dataUrl": "19.data.unityweb",
+  "frameworkUrl": "../shared/uframework.js.unityweb",
+  "codeUrl": "../shared/wasm_code_shared_4.unityweb",
+  "streamingAssetsUrl": "StreamingAssets",
+  "webglContextAttributes": {
+    "preserveDrawingBuffer": false,
+    "antialias": false,
+    "powerPreference": "high-performance",
+    "desynchronized": true
+  }
+}
