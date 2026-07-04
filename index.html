@@ -31,8 +31,9 @@
   <script>
     window.config = { maxRatio: 16 / 9, minRatio: 9 / 16 };
     (function () {
+      var dataParts = ["Build/19/19.data.part0.unityweb", "Build/19/19.data.part1.unityweb", "Build/19/19.data.part2.unityweb"];
       var config = {
-        dataUrl: "Build/19/19.data.unityweb",
+        dataUrl: "",
         frameworkUrl: "Build/shared/uframework.js.unityweb",
         codeUrl: "Build/shared/wasm_code_shared_4.unityweb",
         streamingAssetsUrl: "StreamingAssets",
@@ -57,17 +58,33 @@
         errorOverlay.classList.add("visible");
         loadingBar.classList.add("hidden");
       }
+      async function buildDataUrl() {
+        var buffers = [];
+        for (var i = 0; i < dataParts.length; i++) {
+          loadingText.textContent = "Preparing data... " + (i + 1) + "/" + dataParts.length;
+          var response = await fetch(dataParts[i]);
+          if (!response.ok) throw new Error("Failed to load " + dataParts[i] + ": " + response.status);
+          buffers.push(await response.arrayBuffer());
+        }
+        var blob = new Blob(buffers, { type: "application/octet-stream" });
+        return URL.createObjectURL(blob);
+      }
       var script = document.createElement("script");
       script.src = "js/loader.js";
-      script.onload = function () {
-        createUnityInstance(canvas, config, function (progress) {
-          var pct = Math.round(progress * 100);
-          progressFull.style.width = pct + "%";
-          loadingText.textContent = "Loading... " + pct + "%";
-        }).then(function (unityInstance) {
-          loadingBar.classList.add("hidden");
-          window.unityInstance = unityInstance;
-        }).catch(showError);
+      script.onload = async function () {
+        try {
+          config.dataUrl = await buildDataUrl();
+          createUnityInstance(canvas, config, function (progress) {
+            var pct = Math.round(progress * 100);
+            progressFull.style.width = pct + "%";
+            loadingText.textContent = "Loading... " + pct + "%";
+          }).then(function (unityInstance) {
+            loadingBar.classList.add("hidden");
+            window.unityInstance = unityInstance;
+          }).catch(showError);
+        } catch (error) {
+          showError(error && error.message ? error.message : error);
+        }
       };
       script.onerror = function () { showError("Failed to download game build."); };
       document.body.appendChild(script);

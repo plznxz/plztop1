@@ -1,7 +1,22 @@
 {
-  "generatedAt": "2026-07-04T23:51:39.675Z",
+  "generatedAt": "2026-07-04T23:56:56.462Z",
   "owner": "plznxz",
   "repo": "plztop1",
+  "originalDataSize": 105875529,
+  "splitParts": [
+    {
+      "rel": "Build/19/19.data.part0.unityweb",
+      "size": 45000000
+    },
+    {
+      "rel": "Build/19/19.data.part1.unityweb",
+      "size": 45000000
+    },
+    {
+      "rel": "Build/19/19.data.part2.unityweb",
+      "size": 15875529
+    }
+  ],
   "files": [
     {
       "path": ".nojekyll",
@@ -12,8 +27,16 @@
       "size": 460
     },
     {
-      "path": "Build/19/19.data.unityweb",
-      "size": 74046828
+      "path": "Build/19/19.data.part0.unityweb",
+      "size": 45000000
+    },
+    {
+      "path": "Build/19/19.data.part1.unityweb",
+      "size": 45000000
+    },
+    {
+      "path": "Build/19/19.data.part2.unityweb",
+      "size": 15875529
     },
     {
       "path": "Build/shared/uframework.js.unityweb",
@@ -25,7 +48,7 @@
     },
     {
       "path": "index.html",
-      "size": 3744
+      "size": 4594
     },
     {
       "path": "js/loader.js",
@@ -41,11 +64,11 @@
     },
     {
       "path": "README.md",
-      "size": 539
+      "size": 494
     },
     {
       "path": "site-manifest.json",
-      "size": 816
+      "size": 871
     }
   ]
 }
